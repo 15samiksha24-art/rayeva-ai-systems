@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rayeva AI — Sustainable Commerce Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --cream:#f5f0e8;--cream2:#ede8dc;--warm:#e8dfc8;
+  --ink:#1a1a12;--ink2:#2d2d1e;
+  --moss:#3d5a3e;--sage:#6b8f6b;--sage-light:#a8c5a0;
+  --gold:#c9a84c;--gold-light:#e8cc7a;
+  --red:#c0392b;--text-dim:#7a7a60;
+  --border:rgba(61,90,62,0.15);--border-s:rgba(61,90,62,0.3);
+}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--ink);font-family:'Syne',sans-serif;overflow-x:hidden;cursor:none;}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;opacity:0.5;}
+
+/* CURSOR */
+.cur{position:fixed;width:8px;height:8px;background:var(--moss);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s;}
+.cur-r{position:fixed;width:36px;height:36px;border:1.5px solid var(--moss);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:0.4;transition:width .3s,height .3s;}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 3rem;background:rgba(245,240,232,0.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--moss);font-style:italic;}
+.logo-s{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--text-dim);letter-spacing:3px;text-transform:uppercase;margin-left:10px;}
+.api-pill{display:flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--moss);letter-spacing:1px;}
+.pdot{width:7px;height:7px;border-radius:50%;background:var(--moss);position:relative;}
+.pdot::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:1px solid var(--moss);animation:rip 2s infinite;}
+@keyframes rip{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.5);opacity:0}}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8rem 2rem 5rem;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.leaf{position:absolute;opacity:0.05;}
+.leaf:nth-child(1){top:0%;left:-8%;width:450px;animation:fl1 9s ease-in-out infinite;}
+.leaf:nth-child(2){bottom:-5%;right:-8%;width:550px;transform:rotate(180deg);animation:fl2 11s ease-in-out infinite;}
+.leaf:nth-child(3){top:35%;right:5%;width:250px;transform:rotate(40deg);animation:fl1 14s ease-in-out infinite reverse;}
+@keyframes fl1{0%,100%{transform:rotate(-15deg) translateY(0)}50%{transform:rotate(-15deg) translateY(-18px)}}
+@keyframes fl2{0%,100%{transform:rotate(180deg) translateY(0)}50%{transform:rotate(180deg) translateY(-15px)}}
+
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:5px;text-transform:uppercase;color:var(--sage);margin-bottom:1.5rem;display:flex;align-items:center;gap:14px;opacity:0;animation:fu .9s ease .3s forwards;}
+.eyebrow::before,.eyebrow::after{content:'';width:40px;height:1px;background:var(--sage);opacity:0.5;}
+.h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,9vw,7.5rem);font-weight:300;line-height:0.95;letter-spacing:-2px;opacity:0;animation:fu .9s ease .5s forwards;}
+.h1b{font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,9vw,7.5rem);font-weight:700;line-height:0.95;letter-spacing:-2px;margin-bottom:2rem;opacity:0;animation:fu .9s ease .7s forwards;}
+.h1b em{font-style:italic;color:var(--moss);}
+.hdesc{max-width:460px;font-size:.95rem;color:var(--text-dim);line-height:1.7;margin-bottom:3rem;opacity:0;animation:fu .9s ease .9s forwards;}
+.hstats{display:flex;gap:3rem;align-items:center;opacity:0;animation:fu .9s ease 1.1s forwards;}
+.hstat{text-align:center;}
+.hstat-n{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:700;color:var(--moss);line-height:1;}
+.hstat-l{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:2px;margin-top:3px;}
+.hdiv{width:1px;height:48px;background:var(--border-s);}
+.scroll-h{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fu .9s ease 1.5s forwards;}
+.scroll-h span{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--text-dim);letter-spacing:3px;text-transform:uppercase;}
+.sline{width:1px;height:40px;background:linear-gradient(to bottom,var(--moss),transparent);animation:sp 2s ease-in-out infinite;}
+@keyframes sp{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes fu{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* MODULES SECTION */
+.sec-wrap{max-width:1200px;margin:0 auto;padding:5rem 3rem;}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border);}
+.sec-n{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--sage);letter-spacing:3px;text-transform:uppercase;margin-bottom:.4rem;}
+.sec-t{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:600;color:var(--ink);letter-spacing:-1px;}
+.sec-d{font-size:.82rem;color:var(--text-dim);max-width:260px;text-align:right;line-height:1.6;}
+
+/* GRID */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--border-s);border:2px solid var(--border-s);border-radius:16px;overflow:hidden;}
+.mcard{background:var(--cream);padding:2.5rem;position:relative;overflow:hidden;transition:background .3s;}
+.mcard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--moss),var(--sage-light));transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.mcard:hover::before{transform:scaleX(1);}
+.mcard:hover{background:var(--cream2);}
+.cn{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--sage);letter-spacing:4px;text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:10px;}
+.cn::after{content:'';flex:1;height:1px;background:var(--border);}
+.cico{font-size:2rem;margin-bottom:.8rem;display:block;}
+.ct{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:600;color:var(--ink);letter-spacing:-.5px;line-height:1.1;margin-bottom:.3rem;}
+.cep{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--sage);padding:3px 8px;background:rgba(61,90,62,.08);border-radius:4px;display:inline-block;margin-bottom:1.5rem;}
+
+/* FORM */
+.fg{margin-bottom:.9rem;}
+.fl{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:2px;margin-bottom:5px;display:block;}
+input[type=text],input[type=number],textarea,select{width:100%;background:white;border:1px solid var(--border-s);border-radius:8px;padding:9px 13px;color:var(--ink);font-family:'Syne',sans-serif;font-size:.84rem;transition:border-color .2s,box-shadow .2s;outline:none;-webkit-appearance:none;}
+input:focus,textarea:focus,select:focus{border-color:var(--moss);box-shadow:0 0 0 3px rgba(61,90,62,.07);}
+textarea{resize:vertical;min-height:70px;line-height:1.5;}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+
+/* CHIPS */
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:.8rem;}
+.chip{font-family:'JetBrains Mono',monospace;font-size:.6rem;padding:4px 10px;border-radius:20px;border:1px solid var(--border-s);background:white;color:var(--text-dim);cursor:pointer;transition:all .2s;}
+.chip:hover{background:var(--moss);color:white;border-color:var(--moss);}
+.chip.esc{border-color:rgba(192,57,43,.3);color:var(--red);}
+.chip.esc:hover{background:var(--red);color:white;border-color:var(--red);}
+
+/* BUTTON */
+.sbtn{width:100%;margin-top:1.1rem;padding:11px 20px;background:var(--moss);color:var(--cream);border:none;border-radius:8px;font-family:'Syne',sans-serif;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .25s;display:flex;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden;}
+.sbtn::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.1),transparent);transform:translateX(-100%);transition:transform .4s;}
+.sbtn:hover:not(:disabled)::after{transform:translateX(0);}
+.sbtn:hover:not(:disabled){background:var(--ink2);transform:translateY(-1px);box-shadow:0 8px 20px rgba(61,90,62,.22);}
+.sbtn:disabled{opacity:.6;cursor:not-allowed;}
+.bsp{width:13px;height:13px;border:2px solid rgba(245,240,232,.3);border-top-color:var(--cream);border-radius:50%;animation:sp2 .8s linear infinite;display:none;}
+.sbtn.ld .bsp{display:block;}
+@keyframes sp2{to{transform:rotate(360deg)}}
+
+/* RESPONSE */
+.rbox{margin-top:1.1rem;border-radius:10px;overflow:hidden;border:1px solid var(--border-s);display:none;animation:sd .3s ease;}
+.rbox.on{display:block;}
+@keyframes sd{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.rtop{background:var(--ink2);padding:8px 14px;display:flex;align-items:center;justify-content:space-between;}
+.rtag{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--sage-light);letter-spacing:2px;text-transform:uppercase;}
+.rbadge{font-family:'JetBrains Mono',monospace;font-size:.6rem;padding:2px 8px;border-radius:4px;}
+.rbadge.ok{background:rgba(168,197,160,.2);color:var(--sage-light);}
+.rbadge.er{background:rgba(192,57,43,.2);color:#e88;}
+.rbadge.wn{background:rgba(201,168,76,.2);color:var(--gold-light);}
+.rbody{background:var(--ink);padding:1.1rem;font-family:'JetBrains Mono',monospace;font-size:.71rem;color:#a8c5a0;line-height:1.7;max-height:280px;overflow-y:auto;white-space:pre-wrap;word-break:break-word;}
+.rbody::-webkit-scrollbar{width:3px;}
+.rbody::-webkit-scrollbar-thumb{background:var(--sage);border-radius:2px;}
+.rhl{background:rgba(201,168,76,.08);border-left:3px solid var(--gold);padding:9px 13px;font-size:.78rem;color:var(--ink2);font-family:'Syne',sans-serif;display:none;}
+.rhl.on{display:block;}
+.ferr{font-family:'JetBrains Mono',monospace;font-size:.63rem;color:var(--red);margin-top:.5rem;display:none;}
+.ferr.on{display:block;}
+
+/* IMPACT SECTION */
+.impsec{background:var(--ink);padding:6rem 3rem;position:relative;overflow:hidden;}
+.impsec::before{content:'';position:absolute;top:-120px;left:-120px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(61,90,62,.14),transparent 70%);pointer-events:none;}
+.impin{max-width:1200px;margin:0 auto;}
+.imph{text-align:center;margin-bottom:3.5rem;}
+.impt{font-family:'Cormorant Garamond',serif;font-size:3.2rem;font-weight:300;color:var(--cream);letter-spacing:-1px;margin-top:.5rem;}
+.impt em{color:var(--sage-light);font-style:italic;}
+.impsub{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--text-dim);letter-spacing:3px;text-transform:uppercase;}
+.impg{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.06);border-radius:12px;overflow:hidden;}
+.impi{background:rgba(26,26,18,.8);padding:3rem 2rem;text-align:center;transition:background .3s;}
+.impi:hover{background:rgba(61,90,62,.12);}
+.impi-ico{font-size:2.2rem;margin-bottom:.8rem;display:block;}
+.impi-n{font-family:'Cormorant Garamond',serif;font-size:3.8rem;font-weight:700;color:var(--sage-light);line-height:1;margin-bottom:.4rem;}
+.impi-l{font-family:'JetBrains Mono',monospace;font-size:.63rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:2px;}
+
+/* INFO BOX */
+.ibox{margin:1rem 0;padding:.9rem 1rem;background:rgba(61,90,62,.06);border-radius:8px;border:1px solid rgba(61,90,62,.12);font-size:.79rem;color:var(--text-dim);line-height:1.8;}
+.ibox-t{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--sage);letter-spacing:2px;text-transform:uppercase;margin-bottom:.5rem;}
+
+footer{background:var(--ink2);padding:3rem;text-align:center;}
+.flogo{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--sage-light);font-style:italic;margin-bottom:.8rem;}
+.ftxt{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--text-dim);letter-spacing:1.5px;text-transform:uppercase;line-height:2.2;}
+
+.rev{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease;}
+.rev.vis{opacity:1;transform:translateY(0);}
+
+@media(max-width:880px){
+  .mgrid{grid-template-columns:1fr;}
+  .impg{grid-template-columns:1fr;}
+  .hstats{flex-direction:column;gap:1.5rem;}
+  .hdiv{width:40px;height:1px;}
+  header{padding:1rem 1.5rem;}
+  .sec-wrap{padding:4rem 1.5rem;}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:.8rem;}
+  .sec-d{text-align:left;max-width:100%;}
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="curR"></div>
+
+<header>
+  <div>
+    <span class="logo">Rayeva</span>
+    <span class="logo-s">/ AI Systems</span>
+  </div>
+  <div class="api-pill">
+    <div class="pdot"></div>
+    <span id="apitxt">Connecting...</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg">
+    <svg class="leaf" viewBox="0 0 300 500" fill="none">
+      <path d="M150 490C150 490 10 340 10 170C10 60 90 10 150 10C210 10 290 60 290 170C290 340 150 490 150 490Z" fill="#3d5a3e"/>
+      <path d="M150 490L150 10" stroke="#6b8f6b" stroke-width="2"/>
+      <path d="M150 180C120 165 90 140 55 100" stroke="#6b8f6b" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <path d="M150 280C180 265 210 240 245 200" stroke="#6b8f6b" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <path d="M150 380C125 372 105 355 80 330" stroke="#6b8f6b" stroke-width="1.5" stroke-dasharray="4 4"/>
+    </svg>
+    <svg class="leaf" viewBox="0 0 300 500" fill="none">
+      <path d="M150 490C150 490 10 340 10 170C10 60 90 10 150 10C210 10 290 60 290 170C290 340 150 490 150 490Z" fill="#3d5a3e"/>
+      <path d="M150 490L150 10" stroke="#6b8f6b" stroke-width="2"/>
+    </svg>
+    <svg class="leaf" viewBox="0 0 300 500" fill="none">
+      <path d="M150 490C150 490 10 340 10 170C10 60 90 10 150 10C210 10 290 60 290 170C290 340 150 490 150 490Z" fill="#3d5a3e"/>
+      <path d="M150 490L150 10" stroke="#6b8f6b" stroke-width="2"/>
+    </svg>
+  </div>
+
+  <div class="eyebrow">Sustainable Commerce Intelligence</div>
+  <div class="h1">AI-Powered</div>
+  <div class="h1b"><em>Commerce</em> Modules</div>
+  <p class="hdesc">Four intelligent AI modules automating catalog management, B2B proposals, environmental impact reporting, and customer support for sustainable commerce.</p>
+
+  <div class="hstats">
+    <div class="hstat"><div class="hstat-n" id="hpl">0g</div><div class="hstat-l">Plastic Saved</div></div>
+    <div class="hdiv"></div>
+    <div class="hstat"><div class="hstat-n" id="hco">0kg</div><div class="hstat-l">CO₂ Avoided</div></div>
+    <div class="hdiv"></div>
+    <div class="hstat"><div class="hstat-n" id="hor">0</div><div class="hstat-l">Impact Reports</div></div>
+  </div>
+
+  <div class="scroll-h">
+    <span>Explore Modules</span>
+    <div class="sline"></div>
+  </div>
+</section>
+
+<section style="background:var(--cream2);padding:2px 0;">
+  <div class="sec-wrap">
+    <div class="sec-head rev">
+      <div>
+        <div class="sec-n">01 — Live Demo</div>
+        <div class="sec-t">AI Modules</div>
+      </div>
+      <div class="sec-d">All four modules are connected to the live API running on your machine.</div>
+    </div>
+
+    <div class="mgrid rev">
+
+      <!-- M1 -->
+      <div class="mcard">
+        <div class="cn">Module 01</div>
+        <span class="cico">🏷️</span>
+        <div class="ct">Category &amp;<br>Tag Generator</div>
+        <div class="cep">POST /api/v1/products/tag</div>
+        <div class="fg"><label class="fl">Product Name</label><input type="text" id="m1n" value="Bamboo Toothbrush Set (Pack of 4)"></div>
+        <div class="fg"><label class="fl">Description</label><textarea id="m1d">Biodegradable bamboo toothbrush with soft BPA-free bristles. Plastic-free packaging, fully compostable after use. Vegan and cruelty-free certified.</textarea></div>
+        <div class="fg"><label class="fl">Price (USD)</label><input type="number" id="m1p" value="12.99"></div>
+        <button class="sbtn" id="m1btn" onclick="m1()"><div class="bsp"></div><span class="bt">Generate Category &amp; Tags</span></button>
+        <div class="ferr" id="m1e"></div>
+        <div class="rbox" id="m1r">
+          <div class="rtop"><span class="rtag">AI Output</span><span class="rbadge ok" id="m1b">200 OK</span></div>
+          <div class="rbody" id="m1c"></div>
+          <div class="rhl" id="m1h"></div>
+        </div>
+      </div>
+
+      <!-- M2 -->
+      <div class="mcard">
+        <div class="cn">Module 02</div>
+        <span class="cico">📋</span>
+        <div class="ct">B2B Proposal<br>Generator</div>
+        <div class="cep">POST /api/v1/proposals</div>
+        <div class="fr">
+          <div class="fg"><label class="fl">Client Name</label><input type="text" id="m2cl" value="GreenTech India Pvt Ltd"></div>
+          <div class="fg"><label class="fl">Industry</label><input type="text" id="m2in" value="Technology"></div>
+        </div>
+        <div class="fr">
+          <div class="fg"><label class="fl">Team Size</label><input type="number" id="m2ts" value="80"></div>
+          <div class="fg"><label class="fl">Budget (USD)</label><input type="number" id="m2bu" value="3000"></div>
+        </div>
+        <div class="fg"><label class="fl">Requirements (comma separated)</label><input type="text" id="m2rq" value="office supplies, kitchen essentials, personal care"></div>
+        <button class="sbtn" id="m2btn" onclick="m2()"><div class="bsp"></div><span class="bt">Generate Proposal</span></button>
+        <div class="ferr" id="m2e"></div>
+        <div class="rbox" id="m2r">
+          <div class="rtop"><span class="rtag">AI Output</span><span class="rbadge ok" id="m2b">201 Created</span></div>
+          <div class="rbody" id="m2c"></div>
+          <div class="rhl" id="m2h"></div>
+        </div>
+      </div>
+
+      <!-- M3 -->
+      <div class="mcard">
+        <div class="cn">Module 03</div>
+        <span class="cico">🌱</span>
+        <div class="ct">Impact Report<br>Generator</div>
+        <div class="cep">POST /api/v1/orders/:id/impact</div>
+        <div class="fg"><label class="fl">Select Order</label>
+          <select id="m3o">
+            <option value="ORD-2024-001">ORD-2024-001 — Priya Sharma ($45.48)</option>
+            <option value="ORD-2024-002">ORD-2024-002 — Arjun Mehta ($30.50)</option>
+            <option value="ORD-2024-003">ORD-2024-003 — Sunita Rao ($22.00)</option>
+          </select>
+        </div>
+        <div class="ibox">
+          <div class="ibox-t">What this calculates</div>
+          🧴 Plastic saved in grams &amp; real-world equivalents<br>
+          🌍 CO₂ avoided with science-backed comparisons<br>
+          🏘️ Local sourcing percentage &amp; community impact<br>
+          💬 Human-readable impact statement for customers<br>
+          🎯 UN Sustainable Development Goal alignment
+        </div>
+        <button class="sbtn" id="m3btn" onclick="m3()"><div class="bsp"></div><span class="bt">Generate Impact Report</span></button>
+        <div class="ferr" id="m3e"></div>
+        <div class="rbox" id="m3r">
+          <div class="rtop"><span class="rtag">AI Output</span><span class="rbadge ok" id="m3b">200 OK</span></div>
+          <div class="rbody" id="m3c"></div>
+          <div class="rhl" id="m3h"></div>
+        </div>
+      </div>
+
+      <!-- M4 -->
+      <div class="mcard">
+        <div class="cn">Module 04</div>
+        <span class="cico">💬</span>
+        <div class="ct">WhatsApp<br>Support Bot</div>
+        <div class="cep">POST /api/v1/whatsapp/message</div>
+        <div class="fg"><label class="fl">Customer Phone</label><input type="text" id="m4ph" value="+919876543210"></div>
+        <div class="fg"><label class="fl">Customer Message</label><textarea id="m4ms" style="min-height:75px">What is the status of my order ORD-2024-001?</textarea></div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--text-dim);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;">Quick Scenarios</div>
+        <div class="chips">
+          <div class="chip" onclick="sm('What is the status of my order ORD-2024-001?')">Order Status</div>
+          <div class="chip" onclick="sm('My item arrived damaged, how do I return it?')">Return</div>
+          <div class="chip" onclick="sm('What is your return policy?')">Policy</div>
+          <div class="chip esc" onclick="sm('I want a full refund immediately! This is absolutely terrible!')">⚡ Escalation</div>
+        </div>
+        <button class="sbtn" id="m4btn" onclick="m4()"><div class="bsp"></div><span class="bt">Send to Bot</span></button>
+        <div class="ferr" id="m4e"></div>
+        <div class="rbox" id="m4r">
+          <div class="rtop"><span class="rtag">Bot Reply</span><span class="rbadge ok" id="m4b">200 OK</span></div>
+          <div class="rbody" id="m4c"></div>
+          <div class="rhl" id="m4h"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="impsec">
+  <div class="impin">
+    <div class="imph rev">
+      <div class="impsub">Real-time platform impact</div>
+      <div class="impt">Every Order<br><em>Makes a Difference</em></div>
+    </div>
+    <div class="impg rev">
+      <div class="impi"><span class="impi-ico">🧴</span><div class="impi-n" id="imp1">0</div><div class="impi-l">Grams Plastic Saved</div></div>
+      <div class="impi"><span class="impi-ico">🌍</span><div class="impi-n" id="imp2">0</div><div class="impi-l">kg CO₂ Avoided</div></div>
+      <div class="impi"><span class="impi-ico">📦</span><div class="impi-n" id="imp3">0</div><div class="impi-l">Sustainable Orders</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="flogo">Rayeva</div>
+  <div class="ftxt">
+    AI Systems Assignment · Full Stack / AI Intern Role<br>
+    Module 1: Category Tagger · Module 2: B2B Proposals · Module 3: Impact Reports · Module 4: WhatsApp Bot<br>
+    Powered by Groq LLaMA 3.3 · Node.js + Express · JSON Database
+  </div>
+</footer>
+
+<script>
+const API='http://localhost:3000/api/v1';
+
+// Cursor
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function ani(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(ani);})();
+document.querySelectorAll('button,input,textarea,select,.chip,a').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='14px';cur.style.height='14px';curR.style.width='52px';curR.style.height='52px';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='8px';cur.style.height='8px';curR.style.width='36px';curR.style.height='36px';});
+});
+
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('vis'),i*120);}),{threshold:.1});
+document.querySelectorAll('.rev').forEach(el=>obs.observe(el));
+
+// Helpers
+function sm(msg){document.getElementById('m4ms').value=msg;document.getElementById('m4ms').focus();}
+
+function setLd(id,on,txt){
+  const b=document.getElementById(id+'btn');
+  b.disabled=on;
+  if(on){b.classList.add('ld');b.querySelector('.bt').textContent=txt||'Processing...';}
+  else b.classList.remove('ld');
+}
+
+function show(id,data,isErr,hl){
+  const r=document.getElementById(id+'r'),c=document.getElementById(id+'c'),bdg=document.getElementById(id+'b'),h=document.getElementById(id+'h'),er=document.getElementById(id+'e');
+  er.classList.remove('on');r.classList.add('on');
+  c.textContent=JSON.stringify(data,null,2);
+  bdg.className='rbadge '+(isErr?'er':'ok');
+  if(hl){h.textContent=hl;h.classList.add('on');}else h.classList.remove('on');
+}
+
+function err(id,msg){const e=document.getElementById(id+'e');e.textContent='⚠ '+msg;e.classList.add('on');}
+
+function animN(el,target){
+  const d=1200,s=performance.now();
+  (function u(now){const p=Math.min((now-s)/d,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(target*e);if(p<1)requestAnimationFrame(u);})( performance.now());
+}
+
+// Module 1
+async function m1(){
+  const name=document.getElementById('m1n').value.trim(),desc=document.getElementById('m1d').value.trim(),price=parseFloat(document.getElementById('m1p').value);
+  if(!name||!desc)return err('m1','Name and description required');
+  setLd('m1',true,'Calling AI...');
+  try{
+    const r=await fetch(API+'/products/tag',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,description:desc,price:price||undefined})});
+    const j=await r.json();const d=j.data||j;
+    show('m1',d,!r.ok,r.ok?`✓ Category: "${d.primary_category}" → ${d.sub_category} · ${(d.seo_tags||[]).length} SEO tags · ${(d.sustainability_filters||[]).length} eco filters`:null);
+    if(r.ok)document.getElementById('m1btn').querySelector('.bt').textContent='✓ Done!';
+  }catch(e){err('m1','Cannot reach server. Make sure node src/index.js is running.');}
+  finally{setLd('m1',false);}
+}
+
+// Module 2
+async function m2(){
+  const clientName=document.getElementById('m2cl').value.trim(),industry=document.getElementById('m2in').value.trim(),teamSize=parseInt(document.getElementById('m2ts').value),budget=parseFloat(document.getElementById('m2bu').value),requirements=document.getElementById('m2rq').value.split(',').map(s=>s.trim()).filter(Boolean);
+  if(!clientName||!budget||!requirements.length)return err('m2','Client name, budget, requirements required');
+  setLd('m2',true,'Building proposal...');
+  try{
+    const r=await fetch(API+'/proposals',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({clientName,industry,teamSize,budget,requirements})});
+    const j=await r.json();const d=j.data||j;
+    const prods=(d.recommended_products||[]).length,alloc=d.budget_allocation?.allocated_amount||0;
+    show('m2',d,!r.ok,r.ok?`✓ ${prods} products · $${alloc} of $${budget} allocated · Sustainability: ${d.impact_positioning?.sustainability_score||'High'}`:null);
+    if(r.ok){document.getElementById('m2b').textContent='201 Created';document.getElementById('m2btn').querySelector('.bt').textContent='✓ Proposal Created!';}
+  }catch(e){err('m2','Cannot reach server. Make sure node src/index.js is running.');}
+  finally{setLd('m2',false);}
+}
+
+// Module 3
+async function m3(){
+  const oid=document.getElementById('m3o').value;
+  setLd('m3',true,'Calculating impact...');
+  try{
+    const r=await fetch(API+'/orders/'+oid+'/impact',{method:'POST'});
+    const j=await r.json();const d=j.data||j;
+    show('m3',d,!r.ok,r.ok?`✓ ${d.plastic_saved_grams}g plastic saved · ${d.carbon_avoided_kg}kg CO₂ avoided · "${(d.impact_statement||'').slice(0,70)}..."`:null);
+    if(r.ok){document.getElementById('m3btn').querySelector('.bt').textContent='✓ Report Generated!';loadStats();}
+  }catch(e){err('m3','Cannot reach server. Make sure node src/index.js is running.');}
+  finally{setLd('m3',false);}
+}
+
+// Module 4
+async function m4(){
+  const message=document.getElementById('m4ms').value.trim(),phoneNumber=document.getElementById('m4ph').value.trim();
+  if(!message)return err('m4','Message cannot be empty');
+  setLd('m4',true,'Bot is thinking...');
+  try{
+    const r=await fetch(API+'/whatsapp/message',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,phoneNumber})});
+    const j=await r.json();const d=j.data||j;
+    const display={bot_reply:d.bot_reply,intent:d.intent,requires_escalation:d.requires_escalation,escalation_reason:d.escalation_reason||null};
+    const bdg=document.getElementById('m4b');
+    if(d.requires_escalation){bdg.className='rbadge wn';bdg.textContent='⚡ ESCALATED';}
+    else{bdg.className='rbadge ok';bdg.textContent='200 OK';}
+    show('m4',display,!r.ok,r.ok?`✓ Intent: ${d.intent} · Escalation: ${d.requires_escalation?'YES ⚡':'No'} · Reply ready`:null);
+    if(r.ok)document.getElementById('m4btn').querySelector('.bt').textContent='✓ Reply Sent!';
+  }catch(e){err('m4','Cannot reach server. Make sure node src/index.js is running.');}
+  finally{setLd('m4',false);}
+}
+
+// Stats
+async function loadStats(){
+  try{
+    const r=await fetch(API+'/impact/summary');const j=await r.json();
+    if(j.data){
+      const d=j.data;
+      const pl=Math.round(parseFloat(d.total_plastic_saved_kg)*1000);
+      const co=parseFloat(d.total_carbon_avoided_kg);
+      const or=parseInt(d.total_orders_with_impact);
+      document.getElementById('hpl').textContent=pl+'g';
+      document.getElementById('hco').textContent=co.toFixed(1)+'kg';
+      document.getElementById('hor').textContent=or;
+      animN(document.getElementById('imp1'),pl);
+      animN(document.getElementById('imp2'),Math.round(co*10)/10);
+      animN(document.getElementById('imp3'),or);
+      document.getElementById('apitxt').textContent='API Live · Port 3000';
+    }
+  }catch(e){document.getElementById('apitxt').textContent='Server Offline';}
+}
+loadStats();setInterval(loadStats,8000);
+</script>
+</body>
+</html>
